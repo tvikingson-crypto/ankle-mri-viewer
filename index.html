@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ankle MRI">
+<meta name="theme-color" content="#0b0d10">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<title>Ankle MRI Viewer</title>
+</head>
+<body>
+<header>
+  <button id="btnSeries" class="icon-btn" aria-label="Choose series" title="Choose series">
+    <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <div class="title"><strong id="studyTitle">MRI</strong><span id="studySub"></span></div>
+  <div class="hdr-actions">
+    <div class="seg" id="layoutSeg" title="How many views side by side">
+      <button data-layout="1">1</button><button data-layout="2">2</button><button data-layout="3">3</button>
+    </div>
+    
+    <button id="btnPhone" class="txt-btn" style="display:none" title="Open this viewer on your phone">Phone</button>
+    <button id="btnReport" class="txt-btn" title="Radiologist's report">Report</button>
+    <button id="btnHelp" class="icon-btn" aria-label="Help" title="How to use">?</button>
+  </div>
+</header>
+
+<div id="body">
+  <aside id="sidebar" aria-label="Series">
+    <div class="side-head">Image series <button id="btnCloseSide" class="icon-btn" aria-label="Close">✕</button></div>
+    <div id="seriesList"></div>
+  </aside>
+  <div id="scrim"></div>
+  <main id="grid"></main>
+</div>
+
+<nav id="toolbar" aria-label="Tools"></nav>
+
+<div id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <button class="close icon-btn" aria-label="Close">✕</button>
+    <div class="content"></div>
+  </div>
+</div>
+
+<template id="paneTpl">
+  <section class="pane">
+    <div class="stage">
+      <canvas></canvas>
+      <div class="ov tl"><div data-o="title" class="ov-title"></div><div data-o="tech" class="ov-sub"></div></div>
+      <div class="ov tr"><div data-o="slice"></div><div data-o="pos" class="ov-sub"></div></div>
+      <div class="ov bl ov-sub" data-o="wl"></div>
+      <div class="edge t" data-o="t"></div><div class="edge b" data-o="b"></div>
+      <div class="edge l" data-o="l"></div><div class="edge r" data-o="r"></div>
+    </div>
+    <input type="range" min="0" max="0" value="0" aria-label="Slice">
+  </section>
+</template>
+
+<script type="module" src="app.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
