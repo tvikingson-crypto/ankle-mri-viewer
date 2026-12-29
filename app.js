@@ -1,5 +1,5 @@
 import { Pane, preload } from './pane.js';
-import { openReport, openHelp, openPhone } from './panels.js';
+import { openHelp, openPhone } from './panels.js';
 
 const $ = s => document.querySelector(s);
 const ICONS = {
@@ -30,9 +30,8 @@ const app = {
   async init() {
     this.manifest = await (await fetch('data/manifest.json', { cache: 'no-cache' })).json();
     const st = this.manifest.study;
-    const date = st.date ? new Date(st.date + 'T12:00:00').toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
     $('#studyTitle').textContent = `${st.laterality} ${st.bodyPart.toLowerCase()} MRI`;
-    $('#studySub').textContent = [date, st.description].filter(Boolean).join(' · ');
+    $('#studySub').textContent = st.description;
     document.title = `${st.laterality} ${st.bodyPart} MRI`;
 
     this.buildSeriesList();
@@ -55,7 +54,6 @@ const app = {
     document.querySelectorAll('#layoutSeg button').forEach(b => b.onclick = () => this.setLayout(+b.dataset.layout));
     $('#btnSeries').onclick = () => document.body.classList.toggle('side-open');
     $('#btnCloseSide').onclick = $('#scrim').onclick = () => document.body.classList.remove('side-open');
-    $('#btnReport').onclick = () => openReport(this.manifest);
     $('#btnHelp').onclick = () => openHelp();
     $('#btnPhone').onclick = () => openPhone();
     $('#modal').addEventListener('click', e => { if (e.target.id === 'modal' || e.target.closest('.close')) $('#modal').hidden = true; });
